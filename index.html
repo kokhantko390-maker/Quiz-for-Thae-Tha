@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Quiz For Thae Thae ❤️</title><style>
+body{
+    font-family: Arial, sans-serif;
+    background:#ffe6eb;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(0,0,0,0.15);
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    border-radius:12px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+#result{
+    display:none;
+}
+
+#special{
+    display:none;
+}
+</style></head>
+<body><div class="container"><h1>❤️ Love Quiz For Thae Thae ❤️</h1><h2 id="question"></h2><div id="answers"></div><div id="result">
+<h2>🎉 Congratulations Thae Thae ❤️</h2>
+<p>
+မင်းက ကိုကို့ရဲ့ အချစ်ဆုံးလူပါ 💖<br>
+ဆုအဖြစ် ကိုကို့ရဲ့ အချစ်တွေ အကုန်ရရှိသွားပါပြီ ❤️
+</p>
+</div><div id="special">
+<h2>❌ မှားပါတယ်!</h2>
+<h1>🇲🇲 မြန်မာနိုင်ငံမှာ အလှဆုံးက သဲသဲ ပါ ❣️🥰</h1>
+<p>ကိုကို့အတွက်တော့ သဲသဲက အလှဆုံးပါ ❤️</p>
+</div></div><script>
+
+const quiz = [
+
+{
+q:"Q1. ကိုကို့ကို ဘယ်လောက်ချစ်လဲ? ❤️",
+a:["နည်းနည်း","အများကြီး","အရမ်းအရမ်းအများကြီး"]
+},
+
+{
+q:"Q2. ကိုကိုနဲ့ အတူ ဘယ်ကိုသွားချင်လဲ? 🌷",
+a:["ပင်လယ်ကမ်းခြေ","ဘုရား","ဘယ်နေရာမဆို"]
+},
+
+{
+q:"Q3. ကိုကို့ရဲ့ အချစ်ဆုံးလူက ဘယ်သူလဲ? ❤️",
+a:["သဲသဲ","သဲသဲ","သဲသဲ"]
+},
+
+{
+q:"Q4. ကိုကိုနဲ့ ဘယ်လောက်ကြာကြာ အတူရှိချင်လဲ? 💖",
+a:["1 နှစ်","10 နှစ်","တစ်သက်လုံး"]
+},
+
+{
+q:"Q5. Quiz ပြီးသွားရင် ဘာရမလဲ? 🎁",
+a:["အနမ်း","ပွေ့ဖက်ခြင်း","ကိုကို့ရဲ့ အချစ်တွေ"]
+},
+
+{
+q:"Q6. မြန်မာနိုင်ငံမှာ အလှဆုံးက ဘယ်သူလဲ? 👑",
+a:["မေသက်ခိုက်","သက်မွန်မြင့်","စိုးပြည့်သဇင်"]
+}
+
+];
+
+let current = 0;
+
+function showQuestion(){
+
+if(current === 5){
+
+document.getElementById("question").innerHTML = quiz[current].q;
+
+let html="";
+
+quiz[current].a.forEach(ans=>{
+
+html += `<button onclick="showSpecial()">${ans}</button>`;
+
+});
+
+document.getElementById("answers").innerHTML = html;
+
+return;
+}
+
+document.getElementById("question").innerHTML = quiz[current].q;
+
+let html="";
+
+quiz[current].a.forEach(ans=>{
+
+html += `<button onclick="nextQuestion()">${ans}</button>`;
+
+});
+
+document.getElementById("answers").innerHTML = html;
+
+}
+
+function nextQuestion(){
+
+current++;
+
+showQuestion();
+
+}
+
+function showSpecial(){
+
+document.getElementById("question").style.display="none";
+
+document.getElementById("answers").style.display="none";
+
+document.getElementById("special").style.display="block";
+
+}
+
+showQuestion();
+
+</script></body>
+</html>
